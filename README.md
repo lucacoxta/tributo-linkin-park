@@ -1,39 +1,56 @@
-# Tributo à Banda Linkin Park
+# Tributo ao Linkin Park
 
-Este projeto é uma homenagem à icônica banda Linkin Park, criado para celebrar sua história e legado na música. O objetivo principal é criar uma página web que forneça informações sobre os álbuns mais populares da banda, destaque a carreira e o impacto do vocalista Chester Bennington e compartilhe algumas das músicas mais conhecidas da banda.
+Página em homenagem à banda **Linkin Park**: a trajetória da banda, a discografia, os prêmios, o impacto cultural e um tributo especial ao vocalista **Chester Bennington**.
 
-## Objetivos do Projeto
+**Acesse:** https://lucacoxta.github.io/Tributo-a-banda-Linkin-Parkk/
 
-- Criar uma página web com um design responsivo.
-- Exibir informações sobre a trajetória da banda, incluindo seus álbuns e músicas mais populares.
-- Prestar uma homenagem ao vocalista Chester Bennington, com um destaque especial para sua contribuição à música e ao legado da banda.
-- Implementar links para músicas e vídeos icônicos da banda, permitindo que os usuários revivam momentos memoráveis da banda.
-- Garantir que o design seja acessível e adaptável para diferentes dispositivos e tamanhos de tela.
+![Topo da página Tributo ao Linkin Park](docs/preview.jpg)
 
-## Funcionalidades
+## Seções da página
 
-- **Informações sobre Álbuns e Músicas**: Listagem de álbuns, com detalhes sobre suas faixas mais importantes e links para as músicas.
-- **Design Responsivo**: A página será projetada para ser totalmente responsiva, adaptando-se a diferentes dispositivos, como smartphones, tablets e desktops.
-- **Links para Músicas Icônicas**: Links para vídeos e músicas mais populares da banda, permitindo aos fãs relembrar seus maiores sucessos.
+- Os anos iniciais da banda
+- O sucesso
+- Discografia
+- Premiações e reconhecimentos
+- Impacto cultural
+- Curiosidades
+- Luta pessoal e tributo a Chester
+- Minha conexão com o Linkin Park
+
+## Objetivos do projeto
+
+- Criar uma página com design responsivo para celular, tablet e desktop
+- Organizar bastante conteúdo de forma clara e agradável de ler
+- Incluir links para músicas e vídeos marcantes da banda
+- Publicar o projeto no GitHub Pages
 
 ## Tecnologias
 
-- **HTML**: Para a estruturação da página.
-- **CSS**: Para o design e estilização, garantindo uma experiência visual agradável.
-- **GitHub Pages**: Para hospedagem do projeto.
+- HTML5
+- CSS3
+- GitHub Pages
 
-## Cronograma de Desenvolvimento
+## Cronograma
 
-| Etapa                     | Descrição                                                      | Prazo      |
-|---------------------------|---------------------------------------------------------------|------------|
-| **Planejamento**           | Definir os objetivos e as funcionalidades do projeto.          | 26/11/2024 |
-| **Design da Página**      | Criar a estrutura e o layout visual da página com HTML e CSS.  | 28/11/2024 |
-| **Implementação das Funcionalidades** | Adicionar conteúdo sobre álbuns, músicas e Chester Bennington. | 30/11/2024 |
-| **Testes e Ajustes**      | Testar a responsividade da página e corrigir problemas.       | 01/12/2024 |
-| **Revisão e Finalização** | Revisar o projeto, garantir a qualidade do conteúdo e a funcionalidade. | 02/12/2024 |
-| **Publicação no GitHub Pages** | Hospedar o projeto online e garantir acessibilidade.          | 02/12/2024 |
+| Etapa | Descrição | Data |
+|---|---|---|
+| Planejamento | Objetivos e funcionalidades | 26/11/2024 |
+| Design da página | Estrutura e layout com HTML e CSS | 28/11/2024 |
+| Conteúdo | Álbuns, músicas e homenagem a Chester | 30/11/2024 |
+| Testes e ajustes | Responsividade e correções | 01/12/2024 |
+| Publicação | Revisão final e deploy no GitHub Pages | 02/12/2024 |
 
+O processo completo está documentado no arquivo [Documentation](Documentation).
 
+## Como rodar
 
-## Como Visualizar
-https://lucacoxta.github.io/Tributo-a-banda-Linkin-Parkk/
+```bash
+git clone https://github.com/lucacoxta/Tributo-a-banda-Linkin-Parkk.git
+```
+
+Depois, abra o `index.html` no navegador.
+
+## Autor
+
+**Lucas da Costa Ferreira**
+[Portfólio](https://lucacoxta.github.io) · [LinkedIn](https://www.linkedin.com/in/lucasdacostaferreira/)
