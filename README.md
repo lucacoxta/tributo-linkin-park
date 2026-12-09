@@ -2,7 +2,7 @@
 
 Página em homenagem à banda **Linkin Park**: a trajetória da banda, a discografia, os prêmios, o impacto cultural e um tributo especial ao vocalista **Chester Bennington**.
 
-**Acesse:** https://lucacoxta.github.io/Tributo-a-banda-Linkin-Parkk/
+**Acesse:** https://lucacoxta.github.io/tributo-linkin-park/
 
 ![Topo da página Tributo ao Linkin Park](docs/preview.jpg)
 
@@ -45,7 +45,7 @@ O processo completo está documentado no arquivo [Documentation](Documentation).
 ## Como rodar
 
 ```bash
-git clone https://github.com/lucacoxta/Tributo-a-banda-Linkin-Parkk.git
+git clone https://github.com/lucacoxta/tributo-linkin-park.git
 ```
 
 Depois, abra o `index.html` no navegador.
