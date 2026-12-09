@@ -2,7 +2,7 @@
 
 Página em homenagem à banda **Linkin Park**: a trajetória da banda, a discografia, os prêmios, o impacto cultural e um tributo especial ao vocalista **Chester Bennington**.
 
-**Acesse:** https://lucacoxta.github.io/tributo-linkin-park/
+**[Visitar site ↗](https://lucacoxta.github.io/tributo-linkin-park/)**
 
 ![Topo da página Tributo ao Linkin Park](docs/preview.jpg)
 
