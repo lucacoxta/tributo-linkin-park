@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="CSS/styles.css?v=2">
+  <link rel="stylesheet" href="CSS/styles.css?v=3">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
       <a href="#marcos">Marcos</a>
       <a href="#chester">Chester</a>
       <a href="#curiosidades">Curiosidades</a>
+      <a href="#quiz">Quiz</a>
       <a href="#hoje">Hoje</a>
     </nav>
   </header>
@@ -49,9 +50,9 @@
       <a class="btn" href="#historia">Conhecer a história</a>
     </div>
     <ul class="hero__stats">
-      <li><strong>1996</strong><span>ano de formação</span></li>
-      <li><strong>8</strong><span>álbuns de estúdio</span></li>
-      <li><strong>2</strong><span>prêmios Grammy</span></li>
+      <li><strong data-count="1996">1996</strong><span>ano de formação</span></li>
+      <li><strong data-count="8">8</strong><span>álbuns de estúdio</span></li>
+      <li><strong data-count="2">2</strong><span>prêmios Grammy</span></li>
     </ul>
   </section>
 
@@ -90,16 +91,16 @@
         <header class="head reveal">
           <p class="eyebrow">02 · Discografia</p>
           <h2>Álbuns de estúdio</h2>
-          <p>Clique em um álbum para ouvir no YouTube.</p>
+          <p>Clique em um álbum para ouvir aqui mesmo, sem sair do site.</p>
         </header>
         <div class="albums">
-          <a class="album reveal" href="https://www.youtube.com/watch?v=84J_XmGkX48&list=PLE6dlt5SQB8r5oagkd_cwA6FlhGLGlxef" target="_blank" rel="noopener"><span class="album__year">2000</span><strong>Hybrid Theory</strong><em>Papercut · In the End · Crawling</em></a>
-          <a class="album reveal" href="https://www.youtube.com/watch?v=0RDXd0_KT60" target="_blank" rel="noopener"><span class="album__year">2003</span><strong>Meteora</strong><em>Numb · Faint · Somewhere I Belong</em></a>
-          <a class="album reveal" href="https://www.youtube.com/watch?v=BstHvsCGmiA&list=PLEouLkiLHdSAbuF7GixalaDJgn2uMQ5by&index=2" target="_blank" rel="noopener"><span class="album__year">2007</span><strong>Minutes to Midnight</strong><em>What I've Done · Bleed It Out</em></a>
-          <a class="album reveal" href="https://www.youtube.com/watch?v=M4KSZQYmuMQ&list=PLlqZM4covn1EBdzdKnChfMmaaRFiAqt3O" target="_blank" rel="noopener"><span class="album__year">2010</span><strong>A Thousand Suns</strong><em>The Catalyst · Waiting for the End</em></a>
-          <a class="album reveal" href="https://www.youtube.com/watch?v=co4YpHTqmfQ&list=PLlqZM4covn1G-EaFxFnLte9AK3l5Uv-FS" target="_blank" rel="noopener"><span class="album__year">2012</span><strong>Living Things</strong><em>Burn It Down · Castle of Glass</em></a>
-          <a class="album reveal" href="https://www.youtube.com/watch?v=ZPlUjhroNd4&list=PLlqZM4covn1FS2H7Aj1fpfj9TYQbEGq1h" target="_blank" rel="noopener"><span class="album__year">2014</span><strong>The Hunting Party</strong><em>Guilty All the Same · Final Masquerade</em></a>
-          <a class="album reveal" href="https://www.youtube.com/watch?v=FY9v147BZuE&list=PLlqZM4covn1H69IAGko-oNj0lubezFQms" target="_blank" rel="noopener"><span class="album__year">2017</span><strong>One More Light</strong><em>Heavy · Talking to Myself</em></a>
+          <a class="album reveal" data-video="84J_XmGkX48" data-list="PLE6dlt5SQB8r5oagkd_cwA6FlhGLGlxef" href="https://www.youtube.com/watch?v=84J_XmGkX48&list=PLE6dlt5SQB8r5oagkd_cwA6FlhGLGlxef" target="_blank" rel="noopener"><span class="album__year">2000</span><strong>Hybrid Theory</strong><em>Papercut · In the End · Crawling</em></a>
+          <a class="album reveal" data-video="0RDXd0_KT60" href="https://www.youtube.com/watch?v=0RDXd0_KT60" target="_blank" rel="noopener"><span class="album__year">2003</span><strong>Meteora</strong><em>Numb · Faint · Somewhere I Belong</em></a>
+          <a class="album reveal" data-video="BstHvsCGmiA" data-list="PLEouLkiLHdSAbuF7GixalaDJgn2uMQ5by" href="https://www.youtube.com/watch?v=BstHvsCGmiA&list=PLEouLkiLHdSAbuF7GixalaDJgn2uMQ5by&index=2" target="_blank" rel="noopener"><span class="album__year">2007</span><strong>Minutes to Midnight</strong><em>What I've Done · Bleed It Out</em></a>
+          <a class="album reveal" data-video="M4KSZQYmuMQ" data-list="PLlqZM4covn1EBdzdKnChfMmaaRFiAqt3O" href="https://www.youtube.com/watch?v=M4KSZQYmuMQ&list=PLlqZM4covn1EBdzdKnChfMmaaRFiAqt3O" target="_blank" rel="noopener"><span class="album__year">2010</span><strong>A Thousand Suns</strong><em>The Catalyst · Waiting for the End</em></a>
+          <a class="album reveal" data-video="co4YpHTqmfQ" data-list="PLlqZM4covn1G-EaFxFnLte9AK3l5Uv-FS" href="https://www.youtube.com/watch?v=co4YpHTqmfQ&list=PLlqZM4covn1G-EaFxFnLte9AK3l5Uv-FS" target="_blank" rel="noopener"><span class="album__year">2012</span><strong>Living Things</strong><em>Burn It Down · Castle of Glass</em></a>
+          <a class="album reveal" data-video="ZPlUjhroNd4" data-list="PLlqZM4covn1FS2H7Aj1fpfj9TYQbEGq1h" href="https://www.youtube.com/watch?v=ZPlUjhroNd4&list=PLlqZM4covn1FS2H7Aj1fpfj9TYQbEGq1h" target="_blank" rel="noopener"><span class="album__year">2014</span><strong>The Hunting Party</strong><em>Guilty All the Same · Final Masquerade</em></a>
+          <a class="album reveal" data-video="FY9v147BZuE" data-list="PLlqZM4covn1H69IAGko-oNj0lubezFQms" href="https://www.youtube.com/watch?v=FY9v147BZuE&list=PLlqZM4covn1H69IAGko-oNj0lubezFQms" target="_blank" rel="noopener"><span class="album__year">2017</span><strong>One More Light</strong><em>Heavy · Talking to Myself</em></a>
           <a class="album reveal" href="https://www.youtube.com/results?search_query=linkin+park+from+zero" target="_blank" rel="noopener"><span class="album__year">2024</span><strong>From Zero</strong><em>The Emptiness Machine · Heavy Is the Crown</em></a>
         </div>
         <p class="note reveal">Também lançaram os álbuns de remix <b>Reanimation</b> (2002) e <b>Recharged</b> (2013), e o EP <b>Collision Course</b> (2004), com Jay-Z.</p>
@@ -107,11 +108,32 @@
     </section>
 
     <!-- CITAÇÃO -->
-    <section class="quote">
-      <blockquote class="wrap reveal">
-        <p>“I tried so hard and got so far<br>But in the end, it doesn't even matter”</p>
-        <cite>In the End · Hybrid Theory, 2000</cite>
-      </blockquote>
+    <section class="quote" aria-roledescription="carrossel" aria-label="Trechos de músicas">
+      <div class="wrap quote__inner reveal">
+        <div class="quote__slides" id="letras">
+          <blockquote class="quote__slide is-on">
+            <p>“I tried so hard and got so far<br>But in the end, it doesn't even matter”</p>
+            <cite>In the End · Hybrid Theory, 2000</cite>
+          </blockquote>
+          <blockquote class="quote__slide">
+            <p>“Crawling in my skin<br>These wounds, they will not heal”</p>
+            <cite>Crawling · Hybrid Theory, 2000</cite>
+          </blockquote>
+          <blockquote class="quote__slide">
+            <p>“I've become so numb<br>I can't feel you there”</p>
+            <cite>Numb · Meteora, 2003</cite>
+          </blockquote>
+          <blockquote class="quote__slide">
+            <p>“So let mercy come<br>And wash away what I've done”</p>
+            <cite>What I've Done · Minutes to Midnight, 2007</cite>
+          </blockquote>
+        </div>
+        <div class="quote__nav">
+          <button type="button" class="round" id="letra-ant" aria-label="Trecho anterior">←</button>
+          <div class="dots" id="letra-dots"></div>
+          <button type="button" class="round" id="letra-prox" aria-label="Próximo trecho">→</button>
+        </div>
+      </div>
     </section>
 
     <!-- MARCOS E IMPACTO -->
@@ -157,11 +179,25 @@
       <img class="chester__bg" src="IMG/linkin-park-show-sp-01.jpeg" alt="" loading="lazy">
       <div class="chester__shade"></div>
       <div class="wrap chester__content reveal">
+        <a class="clip" href="https://www.youtube.com/watch?v=7NK_JOkuSVY" target="_blank" rel="noopener" aria-label="Assistir ao vídeo completo do Chester no YouTube">
+          <div class="clip__frame" id="clip" data-video="7NK_JOkuSVY" data-start="0" data-end="12"></div>
+          <span class="clip__tag">GIF</span>
+          <span class="clip__cta">Ver vídeo completo ↗</span>
+        </a>
+        <div class="chester__text">
         <p class="eyebrow">04 · Em memória</p>
         <h2>Chester Bennington<br><small>1976 – 2017</small></h2>
         <p>A morte de Chester, em julho de 2017, chocou fãs e amigos no mundo inteiro. Ele falava abertamente sobre depressão e dependência química, e muitas das letras que cantava vinham dessa luta. Por isso tanta gente se reconhecia nelas.</p>
         <p>Em outubro daquele ano, a banda fez um show em homenagem a ele em Los Angeles, com amigos e convidados. Desde então, a história de Chester virou também um lembrete de que saúde mental importa.</p>
+        <div class="candle">
+          <button type="button" class="candle__btn" id="vela" aria-pressed="false">
+            <span class="candle__icon" aria-hidden="true"><i class="flame"></i></span>
+            <span class="candle__txt">Acender uma vela para o Chester</span>
+          </button>
+          <p class="candle__msg" id="vela-msg" aria-live="polite"></p>
+        </div>
         <p class="help">Se você está passando por um momento difícil, fale com alguém. No Brasil, o <b>CVV</b> atende 24 horas pelo telefone <a href="tel:188">188</a> ou em <a href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -182,11 +218,23 @@
       </div>
     </section>
 
+    <!-- QUIZ -->
+    <section class="section" id="quiz">
+      <div class="wrap narrow">
+        <header class="head reveal">
+          <p class="eyebrow">06 · Quiz</p>
+          <h2>Quanto você sabe sobre o Linkin Park?</h2>
+          <p>Cinco perguntas sobre tudo o que está nesta página.</p>
+        </header>
+        <div class="quiz reveal" id="quiz-box" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- HOJE -->
     <section class="section section--alt" id="hoje">
       <div class="wrap split">
         <div class="split__text reveal">
-          <p class="eyebrow">06 · Hoje</p>
+          <p class="eyebrow">07 · Hoje</p>
           <h2>From Zero: um novo começo</h2>
           <p>Em setembro de 2024, depois de sete anos, o Linkin Park voltou com <b>Emily Armstrong</b> nos vocais e <b>Colin Brittain</b> na bateria, ao lado de Mike Shinoda, Dave Farrell e Joe Hahn.</p>
           <p>A volta veio com o single “The Emptiness Machine”, o álbum <b>From Zero</b> e uma turnê mundial que passou pelo Brasil. Nada disso substitui Chester, e a banda deixa isso claro. É um capítulo novo da mesma história.</p>
@@ -222,6 +270,39 @@
     </div>
   </footer>
 
-  <script src="JS/script.js?v=2"></script>
+  <dialog class="player" id="player" aria-labelledby="player-titulo">
+    <div class="player__top">
+      <div><span class="player__ano" id="player-ano"></span><strong id="player-titulo"></strong></div>
+      <div class="player__tools">
+        <a class="player__yt" id="player-yt" href="#" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+        <button type="button" class="round" id="player-fechar" aria-label="Fechar player">✕</button>
+      </div>
+    </div>
+    <div class="player__video" id="player-video"></div>
+    <div class="player__bottom">
+      <button type="button" class="round" id="player-ant" aria-label="Álbum anterior">←</button>
+      <span id="player-faixas"></span>
+      <button type="button" class="round" id="player-prox" aria-label="Próximo álbum">→</button>
+    </div>
+  </dialog>
+
+  <dialog class="keys" id="atalhos" aria-labelledby="atalhos-titulo">
+    <h2 id="atalhos-titulo">Atalhos do teclado</h2>
+    <ul>
+      <li><kbd>1</kbd> a <kbd>7</kbd><span>pular para cada seção</span></li>
+      <li><kbd>T</kbd><span>voltar ao topo</span></li>
+      <li><kbd>←</kbd> <kbd>→</kbd><span>trocar trecho de música ou álbum no player</span></li>
+      <li><kbd>Esc</kbd><span>fechar janelas e o menu</span></li>
+      <li><kbd>?</kbd><span>mostrar esta ajuda</span></li>
+    </ul>
+    <button type="button" class="btn btn--ghost" id="atalhos-fechar">Fechar</button>
+  </dialog>
+
+  <div class="fabs">
+    <button type="button" class="fab" id="abrir-atalhos" aria-label="Ver atalhos do teclado" title="Atalhos (?)">?</button>
+    <a href="#topo" class="fab fab--top" id="topo-btn" aria-label="Voltar ao topo">↑</a>
+  </div>
+
+  <script src="JS/script.js?v=3"></script>
 </body>
 </html>

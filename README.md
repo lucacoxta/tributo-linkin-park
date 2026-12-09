@@ -11,12 +11,20 @@ Página em homenagem à banda **Linkin Park**: a trajetória da banda, a discogr
 - **História:** como a banda surgiu e uma linha do tempo de 2000 a 2024
 - **Discografia:** os 8 álbuns de estúdio, com link para ouvir cada um
 - **Marcos e impacto:** os Grammys e a influência da banda na música
-- **Chester Bennington:** homenagem ao vocalista e um recado sobre saúde mental
+- **Chester Bennington:** homenagem ao vocalista com trecho de vídeo em loop, uma vela para acender e um recado sobre saúde mental
 - **Curiosidades:** fatos sobre o nome e o começo da banda
+- **Quiz:** cinco perguntas sobre a banda, com pontuação
 - **Hoje:** a volta em 2024 com o álbum *From Zero*
 - **Minha conexão com o Linkin Park**
 
 ## Destaques
+
+- **Player dentro do site:** clicar em um álbum abre o vídeo do YouTube numa janela, com setas para trocar de álbum
+- **Carrossel de letras** com trechos de In the End, Crawling, Numb e What I've Done
+- **Quiz interativo** com resposta certa, explicação e resultado final
+- **Vela para o Chester** que continua acesa na próxima visita (salva no `localStorage`)
+- **Atalhos de teclado:** `1` a `7` para as seções, `T` para o topo, setas no player e no carrossel, `?` para a ajuda
+- **Números do topo** contando até o valor final e botão flutuante de voltar ao topo
 
 - Layout escuro e responsivo para celular, tablet e desktop
 - Menu fixo que destaca a seção visível e vira menu compacto no celular
