@@ -39,12 +39,24 @@ O Git foi fundamental para o gerenciamento deste projeto. Aqui estão algumas fo
 - **Backup e Acesso Remoto**: Com o repositório no GitHub, consegui garantir que o projeto estivesse sempre acessível de qualquer lugar e que fosse feito um backup constante, minimizando o risco de perda de dados.
 - **Commit e Documentação de Mudanças**: Cada commit foi documentado adequadamente, o que ajudou a entender o histórico de mudanças e a identificar facilmente quais melhorias ou ajustes foram feitos ao longo do desenvolvimento.
 
+## Redesign (dezembro de 2026)
+
+Dois anos depois da primeira versão, refiz o site para deixá-lo com cara de projeto profissional.
+
+- **Visual:** tema escuro com vermelho de destaque, tipografia Oswald e Inter e fotos em tela cheia.
+- **Estrutura:** a página foi reorganizada em seções numeradas (história, discografia, marcos, Chester, curiosidades e hoje), com uma linha do tempo de 2000 a 2024.
+- **Discografia:** os álbuns viraram cards clicáveis, com as músicas principais de cada um.
+- **JavaScript:** entrou um script para o menu do celular, as animações ao rolar a página (IntersectionObserver) e o destaque da seção atual no menu.
+- **Acessibilidade:** link para pular ao conteúdo, foco visível no teclado, textos alternativos e respeito ao modo de movimento reduzido.
+- **Conteúdo:** revisei as informações, corrigi o nome do álbum *A Thousand Suns*, tirei dados que não consegui confirmar e incluí a volta da banda em 2024 com *From Zero*.
+- **Limpeza:** removi imagens sem uso e recortei os logos para carregarem mais leves.
+
 ## Conclusão
 
 O desenvolvimento deste projeto foi uma experiência enriquecedora, permitindo que eu aprimorasse minhas habilidades em HTML, CSS e Git. Os desafios encontrados durante o processo me ensinaram a importância de um bom planejamento e da flexibilidade durante a implementação. O Git, como ferramenta de controle de versão, foi essencial para manter o projeto organizado e seguro.
 
 ## Próximos Passos
 
-- Revisar e melhorar o design da página conforme o feedback dos usuários.
-- Adicionar mais funcionalidades, como uma seção interativa para os fãs, com informações sobre turnês e eventos.
-- Expandir a homenagem a Chester Bennington com mais conteúdo multimídia, como vídeos e depoimentos de fãs.
+- Adicionar capas dos álbuns na discografia.
+- Incluir uma seção com as turnês e os shows no Brasil.
+- Expandir a homenagem a Chester Bennington com vídeos e depoimentos de fãs.
