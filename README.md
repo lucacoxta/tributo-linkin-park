@@ -8,27 +8,38 @@ Página em homenagem à banda **Linkin Park**: a trajetória da banda, a discogr
 
 ## Seções da página
 
-- Os anos iniciais da banda
-- O sucesso
-- Discografia
-- Premiações e reconhecimentos
-- Impacto cultural
-- Curiosidades
-- Luta pessoal e tributo a Chester
-- Minha conexão com o Linkin Park
+- **História:** como a banda surgiu e uma linha do tempo de 2000 a 2024
+- **Discografia:** os 8 álbuns de estúdio, com link para ouvir cada um
+- **Marcos e impacto:** os Grammys e a influência da banda na música
+- **Chester Bennington:** homenagem ao vocalista e um recado sobre saúde mental
+- **Curiosidades:** fatos sobre o nome e o começo da banda
+- **Hoje:** a volta em 2024 com o álbum *From Zero*
+- **Minha conexão com o Linkin Park**
 
-## Objetivos do projeto
+## Destaques
 
-- Criar uma página com design responsivo para celular, tablet e desktop
-- Organizar bastante conteúdo de forma clara e agradável de ler
-- Incluir links para músicas e vídeos marcantes da banda
-- Publicar o projeto no GitHub Pages
+- Layout escuro e responsivo para celular, tablet e desktop
+- Menu fixo que destaca a seção visível e vira menu compacto no celular
+- Animações de entrada ao rolar a página, com `IntersectionObserver`
+- Respeita a preferência de movimento reduzido do sistema (`prefers-reduced-motion`)
+- HTML semântico, textos alternativos nas imagens e navegação por teclado
 
 ## Tecnologias
 
 - HTML5
-- CSS3
+- CSS3 (Grid, Flexbox, variáveis CSS, media queries)
+- JavaScript
 - GitHub Pages
+
+## Estrutura
+
+```
+index.html        página
+CSS/styles.css    estilos
+JS/script.js      menu, animações e navegação
+IMG/              fotos e logos
+docs/preview.jpg  print usado neste README
+```
 
 ## Cronograma
 
@@ -39,6 +50,7 @@ Página em homenagem à banda **Linkin Park**: a trajetória da banda, a discogr
 | Conteúdo | Álbuns, músicas e homenagem a Chester | 30/11/2024 |
 | Testes e ajustes | Responsividade e correções | 01/12/2024 |
 | Publicação | Revisão final e deploy no GitHub Pages | 02/12/2024 |
+| Redesign | Novo visual, linha do tempo e fase *From Zero* | 12/2026 |
 
 O processo completo está documentado no arquivo [Documentation](Documentation).
 
@@ -49,6 +61,8 @@ git clone https://github.com/lucacoxta/tributo-linkin-park.git
 ```
 
 Depois, abra o `index.html` no navegador.
+
+> Site de fã, sem fins comerciais e sem ligação oficial com a banda. As fotos e os logos pertencem aos seus respectivos donos.
 
 ## Autor
 

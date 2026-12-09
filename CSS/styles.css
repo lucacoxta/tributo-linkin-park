@@ -1,410 +1,377 @@
-/* Estilos gerais */
-html {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f5f5f5;
+/* =========================================================
+   Tributo ao Linkin Park · Lucas da Costa Ferreira
+   ========================================================= */
+
+:root {
+  --bg: #0b0b0c;
+  --bg-2: #131315;
+  --line: #26262a;
+  --text: #ecebe8;
+  --muted: #a3a29d;
+  --red: #e2231a;
+  --red-soft: rgba(226, 35, 26, .14);
+  --display: "Oswald", "Arial Narrow", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wrap: 1120px;
+  --r: 14px;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 body {
-    margin: 0;
-    padding: 0;
-    font-size: 16px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.7 var(--body);
+  -webkit-font-smoothing: antialiased;
 }
 
-.container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: white;
-    box-sizing: border-box;
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+b { color: #fff; font-weight: 600; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  margin: 0 0 .6em;
+}
+h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+h3 { font-size: 1.35rem; }
+p { margin: 0 0 1em; color: #cfcec9; }
+
+.wrap { width: min(100% - 48px, var(--wrap)); margin-inline: auto; }
+.narrow { max-width: 760px; }
+
+.eyebrow {
+  font: 500 .8rem/1 var(--body);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1.1rem;
 }
 
-/* Cabeçalho */
-.header {
-    text-align: center;
-    margin-bottom: 40px;
+.skip {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--red); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100;
+}
+.skip:focus { left: 8px; }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-block;
+  padding: .85rem 1.5rem;
+  background: var(--red);
+  color: #fff;
+  font: 600 .9rem/1 var(--body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid var(--red);
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: #c31b13; transform: translateY(-2px); }
+.btn--ghost { background: transparent; color: var(--text); border-color: #4a4a50; }
+.btn--ghost:hover { background: #fff; color: #000; border-color: #fff; }
+
+/* ---------- Navegação ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  transition: background .3s, border-color .3s;
+  border-bottom: 1px solid transparent;
+}
+.nav.is-solid {
+  background: rgba(11, 11, 12, .88);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+}
+.nav__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav__logo img { width: 34px; height: 34px; filter: invert(1); }
+.nav__logo span {
+  font: 500 .78rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+}
+.nav__menu { display: flex; gap: 28px; }
+.nav__menu a {
+  font-size: .82rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: none; color: var(--muted); position: relative; padding: 4px 0;
+  transition: color .2s;
+}
+.nav__menu a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0;
+  background: var(--red); transition: width .25s;
+}
+.nav__menu a:hover, .nav__menu a.is-active { color: #fff; }
+.nav__menu a.is-active::after { width: 100%; }
+
+.nav__toggle {
+  display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px;
+  background: rgba(0,0,0,.4); cursor: pointer; position: relative;
+}
+.nav__toggle span {
+  position: absolute; left: 11px; right: 11px; height: 2px; background: #fff; transition: transform .25s, top .25s;
+}
+.nav__toggle span:first-child { top: 15px; }
+.nav__toggle span:last-child { top: 24px; }
+.nav__toggle[aria-expanded="true"] span:first-child { top: 20px; transform: rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:last-child { top: 20px; transform: rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 120px 0 150px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 35%;
+  z-index: -2;
+  transform: scale(1.05);
+  animation: zoom 18s ease-out forwards;
+}
+.hero__shade {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.75) 45%, rgba(11,11,12,.35) 100%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 40%);
+}
+.hero__content { width: min(100% - 48px, var(--wrap)); margin-inline: auto; }
+.hero__logo {
+  width: min(400px, 70vw);
+  filter: invert(1);
+  margin: 0 0 1.6rem -4px;
+  animation: rise .9s .1s both;
+}
+.hero__lead {
+  max-width: 520px; font-size: 1.2rem; color: #dcdbd6; margin-bottom: 2rem;
+  animation: rise .9s .25s both;
+}
+.hero .eyebrow { animation: rise .9s both; }
+.hero .btn { animation: rise .9s .4s both; }
+
+.hero__stats {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  width: min(100% - 48px, var(--wrap)); margin: 0 auto 40px;
+  padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+.hero__stats li { padding-top: 18px; }
+.hero__stats strong { display: block; font: 700 2rem/1 var(--display); color: #fff; }
+.hero__stats span { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+@keyframes zoom { to { transform: scale(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Seções ---------- */
+.section { padding: clamp(80px, 11vw, 130px) 0; }
+.section--alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+
+.head { max-width: 640px; margin-bottom: 48px; }
+.head p:last-child { color: var(--muted); }
+
+.split {
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 72px); align-items: center;
+}
+.split--reverse { grid-template-columns: .9fr 1.1fr; }
+.split--reverse .split__text { order: 2; }
+.split__img { margin: 0; }
+.split__img img {
+  width: 100%; border-radius: var(--r); border: 1px solid var(--line);
+  aspect-ratio: 4 / 3; object-fit: cover;
+}
+.split__img figcaption { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+.split__img--logo { display: grid; place-items: center; }
+.split__img--logo img {
+  width: min(300px, 70%); aspect-ratio: 1; border: 0; filter: invert(1); opacity: .9;
 }
 
-.main-title {
-    font-size: 3.5rem;
-    color: #333;
-    font-weight: bold;
-    margin-bottom: 10px;
+/* Linha do tempo */
+.timeline {
+  list-style: none; padding: 0; margin: 80px 0 0;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+  border-top: 2px solid var(--line);
 }
-
-.main-paragraph {
-    font-size: 1.3rem;
-    color: #666;
-    margin-top: 10px;
-    font-style: italic;
+.timeline li { position: relative; padding: 26px 18px 0 0; }
+.timeline li::before {
+  content: ""; position: absolute; top: -7px; left: 0;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--red);
 }
+.timeline span { display: block; font: 700 1.25rem/1 var(--display); color: #fff; margin-bottom: 10px; }
+.timeline p { font-size: .92rem; line-height: 1.55; color: var(--muted); margin: 0; }
 
-/* Seções */
-section {
-    margin-bottom: 40px;
+/* Discografia */
+.albums {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
 }
-
-/* Imagem de destaque com integrantes do Linkin Park */
-.feature-image img {
-    width: 100%; /* Garante que a imagem ocupe toda a largura disponível */
-    height: auto; /* Mantém a proporção da imagem */
-    border-radius: 8px; /* Arredonda as bordas da imagem */
-    filter: brightness(1.2) contrast(1.3); /* Ajusta brilho e contraste para dar mais definição */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Adiciona uma leve sombra para destacar a imagem */
+.album {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 200px; padding: 22px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--r);
+  text-decoration: none; overflow: hidden;
+  transition: border-color .25s, transform .25s, background .25s;
 }
-
-.feature-image figcaption {
-    text-align: center;
-    font-size: 1.1rem;
-    font-style: italic;
-    color: #444;
-    margin-top: 10px;
+.album::after {
+  content: "▶"; position: absolute; top: 20px; right: 20px;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-size: .7rem;
+  background: var(--red); color: #fff;
+  opacity: 0; transform: scale(.7); transition: opacity .25s, transform .25s;
 }
+.album:hover { border-color: var(--red); transform: translateY(-4px); background: #171012; }
+.album:hover::after { opacity: 1; transform: scale(1); }
+.album__year { font: 700 2.6rem/1 var(--display); color: #2a2a2f; margin-bottom: auto; transition: color .25s; }
+.album:hover .album__year { color: var(--red); }
+.album strong { font: 700 1.3rem/1.15 var(--display); text-transform: uppercase; color: #fff; margin-top: 28px; }
+.album em { font-style: normal; font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.note { margin-top: 28px; font-size: .95rem; color: var(--muted); }
 
-/* Biografia */
-.biography-container {
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+/* Citação */
+.quote {
+  padding: clamp(70px, 10vw, 120px) 0;
+  background:
+    radial-gradient(ellipse at center, var(--red-soft), transparent 70%),
+    var(--bg);
+  text-align: center;
 }
-
-.biography-container h2 {
-    font-size: 2.2rem;
-    color: #333;
-    font-weight: bold;
-    margin-bottom: 15px;
+.quote blockquote { margin: 0 auto; }
+.quote p {
+  font: 500 clamp(1.6rem, 3.6vw, 2.6rem)/1.3 var(--display);
+  text-transform: uppercase; color: #fff; margin-bottom: 1.2rem;
 }
+.quote cite { font-style: normal; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
 
-.biography-container p {
-    font-size: 1.2rem;
-    color: #444;
-    line-height: 1.6;
-    margin-top: 10px;
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 90px; }
+.card {
+  padding: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2);
 }
+.card__num { display: block; font: 700 2.6rem/1 var(--display); color: var(--red); margin-bottom: 18px; }
+.card p { margin: 0; color: var(--muted); }
 
-/* Container para as seções de Discografia e Premiações lado a lado */
-.music-info-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    justify-content: space-between;
+/* Chester */
+.chester {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(100px, 14vw, 170px) 0;
 }
-
-/* Estilo para a Discografia */
-.discography-container {
-    flex: 1 1 45%; /* 45% de largura com possibilidade de ajuste */
-    min-width: 300px;
-    background-color: #f9f9f9; /* Fundo sutil para se destacar */
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+.chester__bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 30% center; z-index: -2;
+  filter: grayscale(1) contrast(1.1);
 }
-
-.discography-container h2 {
-    font-size: 2rem;
-    color: #333;
-    font-weight: bold;
-    margin-bottom: 15px;
+.chester__shade {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(11,11,12,.25) 0%, rgba(11,11,12,.85) 45%, rgba(11,11,12,.97) 70%);
 }
-
-.discography-container ul {
-    list-style-type: none;
-    padding: 0;
+.chester__content { padding-left: min(44%, 480px); }
+.chester h2 small { display: block; font-size: .45em; color: var(--red); margin-top: 8px; letter-spacing: .12em; }
+.help {
+  margin-top: 1.8rem; padding: 16px 18px; border-left: 3px solid var(--red);
+  background: rgba(255,255,255,.04); font-size: .92rem; border-radius: 0 10px 10px 0;
 }
-
-.discography-container li {
-    font-size: 1.2rem;
-    color: #444;
-    margin-bottom: 10px;
-}
-
-.bold {
-    font-weight: bold;
-}
-
-/* Estilo para as Premiações */
-.awards-container {
-    flex: 1 1 45%; /* 45% de largura com possibilidade de ajuste */
-    min-width: 300px;
-    background-color: #f9f9f9; /* Fundo sutil para se destacar */
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
-}
-
-.awards-container h2 {
-    font-size: 2rem;
-    color: #333;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.awards-container ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-.awards-container li {
-    font-size: 1.2rem;
-    color: #444;
-    margin-bottom: 10px;
-}
-
-
-/* Estilo adicional para listas */
-ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-.bold {
-    font-weight: bold;
-}
-
-/* Impacto Cultural */
-.cultural-impact-container {
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-}
-
-.cultural-impact-container h2 {
-    font-size: 2rem;
-    color: #333;
-    font-weight: bold;
-}
-
-.cultural-impact-container p {
-    font-size: 1.1rem;
-    color: #444;
-    line-height: 1.6;
-    margin-top: 10px;
-}
-
-/* Colaborações com Outros Artistas */
-.collaborations-container {
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-}
-
-.collaborations-container h2 {
-    font-size: 2rem;
-    color: #333;
-    font-weight: bold;
-}
-
-.collaborations-container ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-.collaborations-container li {
-    font-size: 1.1rem;
-    color: #444;
-    margin-bottom: 10px;
-}
-
-/* Citações */
-.quotes-container blockquote {
-    font-size: 1.5rem;
-    color: #333;
-    font-style: italic;
-    background-color: #f1f1f1;
-    padding: 20px;
-    border-left: 5px solid #4caf50;
-    margin-bottom: 10px;
-    font-weight: 600;
-}
-
-.quotes-container p {
-    font-size: 1.1rem;
-    color: #444;
-    text-align: right;
-}
+.help a { color: #fff; font-weight: 600; }
 
 /* Curiosidades */
-.curiosities-container {
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+.facts {
+  list-style: none; padding: 0; margin: 0; counter-reset: f;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px;
+}
+.facts li {
+  counter-increment: f;
+  position: relative; padding: 24px 0 24px 64px; border-top: 1px solid var(--line);
+  color: #cfcec9;
+}
+.facts li::before {
+  content: counter(f, decimal-leading-zero);
+  position: absolute; left: 0; top: 22px;
+  font: 700 1.5rem/1 var(--display); color: var(--red);
 }
 
-.curiosities-container h2 {
-    font-size: 2rem;
-    color: #333;
-    font-weight: bold;
+/* Pessoal */
+.personal { text-align: center; }
+.personal p { font-size: 1.15rem; }
+.sign { font: 500 1rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--red) !important; margin-top: 2rem; }
+
+/* Rodapé */
+.footer { border-top: 1px solid var(--line); padding: 40px 0; background: #070708; }
+.footer__inner { display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; }
+.footer p { margin: 0; font-size: .88rem; color: var(--muted); max-width: 560px; }
+.footer a { color: #fff; text-decoration: none; }
+.footer a:hover { color: var(--red); }
+.footer__links { display: flex; gap: 22px; }
+
+/* Animação ao rolar */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
 }
 
-.curiosities-container ul {
-    list-style-type: none;
-    padding: 0;
+/* ---------- Responsivo ---------- */
+@media (max-width: 1000px) {
+  .albums { grid-template-columns: repeat(2, 1fr); }
+  .timeline { grid-template-columns: repeat(3, 1fr); row-gap: 36px; border-top: 0; }
+  .timeline li { border-top: 2px solid var(--line); }
+  .chester__content { padding-left: 0; }
+  .chester__shade { background: rgba(11,11,12,.86); }
 }
 
-.curiosities-container li {
-    font-size: 1.1rem;
-    color: #444;
-    margin-bottom: 10px;
+@media (max-width: 820px) {
+  .nav__toggle { display: block; }
+  .nav__menu {
+    position: fixed; inset: 70px 16px auto 16px;
+    flex-direction: column; gap: 0;
+    background: #121214; border: 1px solid var(--line); border-radius: var(--r);
+    padding: 8px; opacity: 0; pointer-events: none; transform: translateY(-8px);
+    transition: opacity .2s, transform .2s;
+  }
+  .nav__menu.is-open { opacity: 1; pointer-events: auto; transform: none; }
+  .nav__menu a { padding: 14px 12px; border-radius: 8px; }
+  .nav__menu a::after { display: none; }
+  .nav__menu a.is-active { background: var(--red-soft); }
+  .nav { background: rgba(11,11,12,.88); backdrop-filter: blur(10px); }
+
+  .split, .split--reverse { grid-template-columns: 1fr; }
+  .split--reverse .split__text { order: 0; }
+  .cards { grid-template-columns: 1fr; margin-bottom: 64px; }
+  .facts { grid-template-columns: 1fr; }
+  .footer__inner { flex-direction: column; align-items: flex-start; }
 }
 
-/* Segunda imagem */
-.img-bold img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  .wrap, .hero__content, .hero__stats { width: calc(100% - 36px); }
+  .hero { padding-bottom: 130px; }
+  .hero__shade { background: linear-gradient(0deg, var(--bg) 0%, rgba(11,11,12,.7) 50%, rgba(11,11,12,.55) 100%); }
+  .hero__stats strong { font-size: 1.6rem; }
+  .hero__stats span { font-size: .68rem; }
+  .albums { grid-template-columns: 1fr; }
+  .album { min-height: 150px; }
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .facts li { padding-left: 52px; }
+  .footer__links { flex-wrap: wrap; gap: 14px 22px; }
 }
 
-.img-bold figcaption {
-    text-align: center;
-    font-size: 1.1rem;
-    font-style: italic;
-    color: #444;
-    margin-top: 10px;
+@media (max-width: 820px) {
+  .split__img--logo img { width: 160px; }
 }
-
-/* Fim do tributo a Linkin Park */
-.fim-container {
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-}
-
-.fim-container h2 {
-    font-size: 2rem;
-    color: #333;
-    font-weight: bold;
-}
-
-.fim-container p {
-    font-size: 1.1rem;
-    color: #444;
-    line-height: 1.6;
-    margin-top: 10px;
-}
-
-/* Mais informações */
-.moreinfo-container {
-    text-align: center;
-    margin-top: 30px;
-    padding: 20px;
-    background-color: #f1f1f1; /* Alterei o fundo para dar contraste */
-    border-radius: 8px;
-}
-
-.moreinfo-container h2 {
-    font-size: 2.2rem;
-    color: #333;
-    margin-bottom: 20px;
-}
-
-.moreinfo-container p {
-    font-size: 1.3rem;
-    color: #333;
-    margin-bottom: 20px;
-}
-
-/* Estilos para a seção pessoal */
-.personal-message-container {
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    margin-top: 40px;
-}
-
-.personal-message-container h2 {
-    font-size: 2.2rem;
-    color: #333;
-    text-align: center;
-}
-
-.personal-message-container p {
-    font-size: 1.2rem;
-    color: #444;
-    line-height: 1.6;
-    text-align: center;
-    margin-top: 10px;
-}
-
-/* Imagem Primária como ícone */
-.primary-image {
-    text-align: center; /* Centraliza a imagem */
-    margin-top: 20px;
-}
-
-.primary-image img {
-    width: 120px; /* Ajuste do tamanho para ícone */
-    height: 120px; /* Manter a proporção */
-    object-fit: cover; /* Garante que a imagem preencha o espaço de maneira adequada */
-    border-radius: 50%; /* Deixa a imagem com bordas arredondadas */
-    transition: transform 0.3s ease; /* Adiciona uma animação de efeito ao passar o mouse */
-}
-
-.primary-image img:hover {
-    transform: scale(1.1); /* Aumenta a imagem quando o mouse passar por cima */
-}
-
-.credits-container {
-    text-align: center;
-    margin-top: 30px;
-    padding: 20px;
-    background-color: #333;
-    color: white;
-    font-size: 16px;
-}
-
-.credits-container .bold {
-    font-weight: bold;
-}
-
-.intro-container {
-    text-align: center;
-    background-color: #222;
-    color: white;
-    padding: 20px;
-    font-size: 18px;
-    margin-bottom: 20px;
-}
-
-.intro-container .bold {
-    font-weight: bold;
-}
-
-/* Estilo para os links dos álbuns */
-.album-link {
-    text-decoration: none;
-    color: #444; /* Cor normal */
-    font-size: 1.2rem;
-}
-
-.album-link:hover {
-    color: #1db954; /* Cor ao passar o mouse (verde Linkin Park) */
-    text-decoration: underline; /* Adiciona o sublinhado quando passar o mouse */
-}
-
-.album-link span.bold {
-    font-weight: bold; /* Aplica negrito ao nome do álbum */
-}
- 
-/* Container do rodapé */
-.credits-container {
-    background-color: #333;     /* Fundo escuro */
-    color: #fff;                /* Texto branco */
-    text-align: center;         /* Centraliza o texto */
-    padding: 30px 15px;         /* Espaçamento interno */
-    font-size: 16px;            /* Tamanho do texto */
-    margin-top: 40px;           /* Espaçamento superior */
-    border-top: 2px solid #fff; /* Linha separadora acima do rodapé */
-}
-
-/* Destaca o texto em negrito */
-.bold {
-    font-weight: bold;          /* Deixa em negrito */
-    color: #e74c3c;             /* Cor vermelha suave para o destaque */
-}
-
+.hero .eyebrow { color: #f3d2cf; }
+.hero__stats span { display: block; line-height: 1.4; margin-top: 6px; }
