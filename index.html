@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="CSS/styles.css?v=17">
+  <link rel="stylesheet" href="CSS/styles.css?v=18">
   <script>try { var era = localStorage.getItem("era"); if (era) document.documentElement.dataset.era = era; } catch (e) {}</script>
 </head>
 <body>
@@ -340,8 +340,10 @@
       <img class="chester__bg" src="IMG/chester-ao-vivo.jpg" alt="" loading="lazy">
       <div class="chester__shade"></div>
       <div class="wrap chester__content reveal">
-        <a class="clip" href="https://www.youtube.com/watch?v=7NK_JOkuSVY&t=57s" target="_blank" rel="noopener" aria-label="Assistir ao vídeo completo do Chester no YouTube">
-          <div class="clip__frame" id="clip" data-video="7NK_JOkuSVY" data-start="57" data-end="67"></div>
+        <a class="clip" href="https://www.youtube.com/watch?v=7NK_JOkuSVY&t=52s" target="_blank" rel="noopener" aria-label="Assistir ao vídeo completo do Chester no YouTube">
+          <video class="clip__frame" id="clip" muted loop playsinline preload="none" poster="VIDEO/chester-trecho.jpg?v=2" aria-hidden="true" tabindex="-1">
+            <source src="VIDEO/chester-trecho.mp4?v=2" type="video/mp4">
+          </video>
           <span class="clip__tag">GIF</span>
           <span class="clip__cta">Ver vídeo completo ↗</span>
         </a>
@@ -464,6 +466,6 @@
     <a href="#topo" class="fab fab--top" id="topo-btn" aria-label="Voltar ao topo">↑</a>
   </div>
 
-  <script src="JS/script.js?v=12"></script>
+  <script src="JS/script.js?v=13"></script>
 </body>
 </html>

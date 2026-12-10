@@ -239,63 +239,13 @@ const mostrarTopo = () => topoBtn.classList.toggle("is-on", scrollY > innerHeigh
 mostrarTopo();
 addEventListener("scroll", mostrarTopo, { passive: true });
 
-/* ---------- Trechos de vídeo tocando sem som (fundo do topo e Chester) ---------- */
-// Sem som, em loop e sem controles. Para trocar o trecho, mude data-start e data-end (em segundos) no HTML.
-let apiYT;
-const carregarApiYT = () => apiYT || (apiYT = new Promise((ok) => {
-  window.onYouTubeIframeAPIReady = ok;
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(s);
-}));
-
-// O vídeo só aparece enquanto está tocando, então o player do YouTube
-// (botão de play, pausa, tela final) nunca fica visível.
-const tocarTrecho = (el) => {
-  const { video } = el.dataset;
-  const inicio = +el.dataset.start, fim = +el.dataset.end;
-  const alvo = document.createElement("div");
-  el.appendChild(alvo);
-  let volta, mostrar, esconder;
-  return new YT.Player(alvo, {
-    videoId: video,
-    host: "https://www.youtube-nocookie.com",
-    playerVars: { autoplay: 1, mute: 1, controls: 0, start: inicio, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1 },
-    events: {
-      onReady: (e) => {
-        e.target.mute(); e.target.playVideo();
-        // volta ao início um pouco antes do fim, para o vídeo nunca "terminar"
-        clearInterval(volta);
-        volta = setInterval(() => {
-          if (e.target.getCurrentTime && e.target.getCurrentTime() >= fim - .3) e.target.seekTo(inicio, true);
-        }, 200);
-      },
-      onStateChange: (e) => {
-        const st = e.data, S = YT.PlayerState;
-        clearTimeout(mostrar); clearTimeout(esconder);
-        if (st === S.PLAYING) {
-          // espera o ícone de play do YouTube sumir antes de mostrar o vídeo
-          mostrar = setTimeout(() => el.classList.add("is-on"), 350);
-        } else if (st === S.BUFFERING) {
-          // carregando: some se demorar, para o ícone de carregamento não aparecer
-          esconder = setTimeout(() => el.classList.remove("is-on"), 250);
-        } else {
-          // pausado, terminou ou parado: some na hora e volta a tocar
-          el.classList.remove("is-on");
-          if (st !== S.UNSTARTED) e.target.playVideo();
-        }
-      }
-    }
-  });
-};
-
-// Chester: só carrega quando a seção aparece na tela
+/* ---------- Trechos do clipe de "Lost" (arquivos do próprio site, sem som) ---------- */
+// Chester: só começa a tocar quando a seção aparece na tela.
 const clip = $("#clip");
-if (clip) {
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); carregarApiYT().then(() => tocarTrecho(clip)); }
-  }, { rootMargin: "200px" });
-  io.observe(clip);
+if (clip && !reduzMovimento) {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) clip.play().catch(() => {}); else clip.pause();
+  }, { rootMargin: "100px" }).observe(clip);
 }
 
 // Topo: trecho do clipe de "Lost" (arquivo do próprio site), sem som e em loop.
