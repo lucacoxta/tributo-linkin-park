@@ -210,7 +210,7 @@ const tocarTrecho = (el) => {
   const inicio = +el.dataset.start, fim = +el.dataset.end;
   const alvo = document.createElement("div");
   el.appendChild(alvo);
-  let volta;
+  let volta, mostrar, esconder;
   return new YT.Player(alvo, {
     videoId: video,
     host: "https://www.youtube-nocookie.com",
@@ -225,11 +225,18 @@ const tocarTrecho = (el) => {
         }, 200);
       },
       onStateChange: (e) => {
-        const st = e.data;
-        if (st === YT.PlayerState.PLAYING) el.classList.add("is-on");
-        else if (st === YT.PlayerState.PAUSED || st === YT.PlayerState.ENDED || st === YT.PlayerState.CUED) {
+        const st = e.data, S = YT.PlayerState;
+        clearTimeout(mostrar); clearTimeout(esconder);
+        if (st === S.PLAYING) {
+          // espera o ícone de play do YouTube sumir antes de mostrar o vídeo
+          mostrar = setTimeout(() => el.classList.add("is-on"), 900);
+        } else if (st === S.BUFFERING) {
+          // carregando: some se demorar, para o ícone de carregamento não aparecer
+          esconder = setTimeout(() => el.classList.remove("is-on"), 250);
+        } else {
+          // pausado, terminou ou parado: some na hora e volta a tocar
           el.classList.remove("is-on");
-          e.target.playVideo();
+          if (st !== S.UNSTARTED) e.target.playVideo();
         }
       }
     }
