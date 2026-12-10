@@ -551,3 +551,4 @@ kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; 
   .eras::-webkit-scrollbar { display: none; }
   .eras > * { flex-shrink: 0; }
 }
+.split__img img.split__img--larga { height: auto; aspect-ratio: 16 / 9; object-position: center 30%; }
