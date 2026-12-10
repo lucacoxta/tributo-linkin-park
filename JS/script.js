@@ -203,19 +203,34 @@ const carregarApiYT = () => apiYT || (apiYT = new Promise((ok) => {
   document.head.appendChild(s);
 }));
 
-const tocarTrecho = (el, aoTocar) => {
-  const { video, start, end } = el.dataset;
+// O vídeo só aparece enquanto está tocando, então o player do YouTube
+// (botão de play, pausa, tela final) nunca fica visível.
+const tocarTrecho = (el) => {
+  const { video } = el.dataset;
+  const inicio = +el.dataset.start, fim = +el.dataset.end;
   const alvo = document.createElement("div");
   el.appendChild(alvo);
+  let volta;
   return new YT.Player(alvo, {
     videoId: video,
     host: "https://www.youtube-nocookie.com",
-    playerVars: { autoplay: 1, mute: 1, controls: 0, start: +start, end: +end, playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, modestbranding: 1 },
+    playerVars: { autoplay: 1, mute: 1, controls: 0, start: inicio, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1 },
     events: {
-      onReady: (e) => { e.target.mute(); e.target.playVideo(); },
+      onReady: (e) => {
+        e.target.mute(); e.target.playVideo();
+        // volta ao início um pouco antes do fim, para o vídeo nunca "terminar"
+        clearInterval(volta);
+        volta = setInterval(() => {
+          if (e.target.getCurrentTime && e.target.getCurrentTime() >= fim - .3) e.target.seekTo(inicio, true);
+        }, 200);
+      },
       onStateChange: (e) => {
-        if (e.data === YT.PlayerState.PLAYING && aoTocar) aoTocar();
-        if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(+start, true); e.target.playVideo(); }
+        const st = e.data;
+        if (st === YT.PlayerState.PLAYING) el.classList.add("is-on");
+        else if (st === YT.PlayerState.PAUSED || st === YT.PlayerState.ENDED || st === YT.PlayerState.CUED) {
+          el.classList.remove("is-on");
+          e.target.playVideo();
+        }
       }
     }
   });
@@ -230,17 +245,16 @@ if (clip) {
   io.observe(clip);
 }
 
-// Topo: clipe de "Lost" no fundo. A foto fica até o vídeo começar a tocar
-// e continua no lugar para quem prefere menos movimento ou economiza dados.
+// Topo: clipe de "Lost" no fundo, sem som.
+// A foto do show só aparece se o vídeo não puder tocar (menos movimento,
+// economia de dados ou o navegador bloquear).
 const fundo = $("#hero-video");
 const economia = navigator.connection && navigator.connection.saveData;
-if (fundo && !reduzMovimento && !economia) {
-  carregarApiYT().then(() => {
-    const player = tocarTrecho(fundo, () => fundo.classList.add("is-on"));
-    // pausa quando o topo sai da tela, para não gastar à toa
-    new IntersectionObserver(([e]) => {
-      if (!player.getPlayerState) return;
-      if (e.isIntersecting) player.playVideo(); else player.pauseVideo();
-    }).observe(fundo);
-  });
+if (fundo) {
+  const semVideo = () => { if (!fundo.classList.contains("is-on")) $(".hero").classList.add("sem-video"); };
+  if (reduzMovimento || economia) semVideo();
+  else {
+    carregarApiYT().then(() => tocarTrecho(fundo));
+    setTimeout(semVideo, 8000);
+  }
 }
