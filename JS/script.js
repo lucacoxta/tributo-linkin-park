@@ -203,16 +203,13 @@ addEventListener("scroll", mostrarTopo, { passive: true });
 
 /* ---------- Trechos de vídeo tocando sem som (fundo do topo e Chester) ---------- */
 // Sem som, em loop e sem controles. Para trocar o trecho, mude data-start e data-end (em segundos) no HTML.
-// A API do YouTube já começa a carregar no <head> (index.html)
-const carregarApiYT = () => {
-  if (!window.apiYTPedida) {
-    window.apiYTPedida = true;
-    const s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(s);
-  }
-  return window.apiYT;
-};
+let apiYT;
+const carregarApiYT = () => apiYT || (apiYT = new Promise((ok) => {
+  window.onYouTubeIframeAPIReady = ok;
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
+}));
 
 // O vídeo só aparece enquanto está tocando, então o player do YouTube
 // (botão de play, pausa, tela final) nunca fica visível.
@@ -263,16 +260,11 @@ if (clip) {
   io.observe(clip);
 }
 
-// Topo: clipe de "Lost" no fundo, sem som.
-// A foto do show só aparece se o vídeo não puder tocar (menos movimento,
-// economia de dados ou o navegador bloquear).
+// Topo: trecho do clipe de "Lost" (arquivo do próprio site), sem som e em loop.
+// Para quem prefere menos movimento, fica parado no primeiro quadro.
 const fundo = $("#hero-video");
-const economia = navigator.connection && navigator.connection.saveData;
 if (fundo) {
-  const semVideo = () => { if (!fundo.classList.contains("is-on")) $(".hero").classList.add("sem-video"); };
-  if (reduzMovimento || economia) semVideo();
-  else {
-    carregarApiYT().then(() => tocarTrecho(fundo));
-    setTimeout(semVideo, 8000);
-  }
+  const economia = navigator.connection && navigator.connection.saveData;
+  if (reduzMovimento || economia) { fundo.removeAttribute("autoplay"); fundo.pause(); }
+  else fundo.play().catch(() => {});
 }
