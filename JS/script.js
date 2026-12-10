@@ -193,32 +193,54 @@ const mostrarTopo = () => topoBtn.classList.toggle("is-on", scrollY > innerHeigh
 mostrarTopo();
 addEventListener("scroll", mostrarTopo, { passive: true });
 
-/* ---------- Trecho do vídeo do Chester tocando como GIF ---------- */
+/* ---------- Trechos de vídeo tocando sem som (fundo do topo e Chester) ---------- */
 // Sem som, em loop e sem controles. Para trocar o trecho, mude data-start e data-end (em segundos) no HTML.
+let apiYT;
+const carregarApiYT = () => apiYT || (apiYT = new Promise((ok) => {
+  window.onYouTubeIframeAPIReady = ok;
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
+}));
+
+const tocarTrecho = (el, aoTocar) => {
+  const { video, start, end } = el.dataset;
+  const alvo = document.createElement("div");
+  el.appendChild(alvo);
+  return new YT.Player(alvo, {
+    videoId: video,
+    host: "https://www.youtube-nocookie.com",
+    playerVars: { autoplay: 1, mute: 1, controls: 0, start: +start, end: +end, playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, modestbranding: 1 },
+    events: {
+      onReady: (e) => { e.target.mute(); e.target.playVideo(); },
+      onStateChange: (e) => {
+        if (e.data === YT.PlayerState.PLAYING && aoTocar) aoTocar();
+        if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(+start, true); e.target.playVideo(); }
+      }
+    }
+  });
+};
+
+// Chester: só carrega quando a seção aparece na tela
 const clip = $("#clip");
 if (clip) {
-  const { video, start, end } = clip.dataset;
-  const carregar = () => {
-    window.onYouTubeIframeAPIReady = () => {
-      const alvo = document.createElement("div");
-      clip.appendChild(alvo);
-      new YT.Player(alvo, {
-        videoId: video,
-        host: "https://www.youtube-nocookie.com",
-        playerVars: { autoplay: 1, mute: 1, controls: 0, start: +start, end: +end, playsinline: 1, rel: 0, disablekb: 1, iv_load_policy: 3, modestbranding: 1 },
-        events: {
-          onReady: (e) => { e.target.mute(); e.target.playVideo(); },
-          onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(+start, true); e.target.playVideo(); } }
-        }
-      });
-    };
-    const s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(s);
-  };
-  // só carrega o vídeo quando a seção aparece na tela
   const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); carregar(); }
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); carregarApiYT().then(() => tocarTrecho(clip)); }
   }, { rootMargin: "200px" });
   io.observe(clip);
+}
+
+// Topo: clipe de "Lost" no fundo. A foto fica até o vídeo começar a tocar
+// e continua no lugar para quem prefere menos movimento ou economiza dados.
+const fundo = $("#hero-video");
+const economia = navigator.connection && navigator.connection.saveData;
+if (fundo && !reduzMovimento && !economia) {
+  carregarApiYT().then(() => {
+    const player = tocarTrecho(fundo, () => fundo.classList.add("is-on"));
+    // pausa quando o topo sai da tela, para não gastar à toa
+    new IntersectionObserver(([e]) => {
+      if (!player.getPlayerState) return;
+      if (e.isIntersecting) player.playVideo(); else player.pauseVideo();
+    }).observe(fundo);
+  });
 }
