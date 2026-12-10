@@ -188,6 +188,12 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowRight" && isVisible($(".quote"))) { mostrarLetra(letra + 1); autoLetra(); }
 });
 function isVisible(el) { const r = el.getBoundingClientRect(); return r.top < innerHeight * .7 && r.bottom > innerHeight * .3; }
+// Logo e "voltar ao topo": sobem até o começo da página
+document.querySelectorAll('a[href="#topo"]').forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: reduzMovimento ? "auto" : "smooth" });
+  history.replaceState(null, "", location.pathname + location.search);
+}));
 const topoBtn = $("#topo-btn");
 const mostrarTopo = () => topoBtn.classList.toggle("is-on", scrollY > innerHeight);
 mostrarTopo();
