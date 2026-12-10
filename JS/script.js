@@ -57,6 +57,43 @@ document.querySelectorAll("[data-count]").forEach((el) => {
   requestAnimationFrame(passo);
 });
 
+/* ---------- Cores do site por álbum ---------- */
+// Cada álbum tem uma paleta (veja [data-era] no CSS). A escolha fica salva no navegador.
+function definirEra(era) {
+  const raiz = document.documentElement;
+  if ((raiz.dataset.era || "") === (era || "")) return;
+  raiz.classList.add("trocando-cor");
+  if (era) raiz.dataset.era = era; else delete raiz.dataset.era;
+  try { era ? localStorage.setItem("era", era) : localStorage.removeItem("era"); } catch (e) {}
+  marcarEra();
+  clearTimeout(definirEra.t);
+  definirEra.t = setTimeout(() => raiz.classList.remove("trocando-cor"), 700);
+}
+function marcarEra() {
+  const atual = document.documentElement.dataset.era || "";
+  document.querySelectorAll(".era").forEach((b) => b.setAttribute("aria-pressed", b.dataset.era === atual));
+  const cor = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta && cor) meta.content = cor;
+}
+document.querySelectorAll(".era").forEach((b) => b.addEventListener("click", () => definirEra(b.dataset.era)));
+marcarEra();
+
+/* ---------- Integrantes da banda ---------- */
+// No computador o card vira ao passar o mouse; no celular, ao tocar.
+const toque = matchMedia("(hover: none)");
+document.querySelectorAll(".member__inner").forEach((card) => card.addEventListener("click", () => {
+  if (toque.matches) card.classList.toggle("is-flipped");
+}));
+document.querySelectorAll(".band-filter .chip").forEach((chip) => chip.addEventListener("click", () => {
+  const f = chip.dataset.filtro;
+  document.querySelectorAll(".band-filter .chip").forEach((c) => c.setAttribute("aria-pressed", c === chip));
+  document.querySelectorAll(".member").forEach((m) => {
+    const g = m.dataset.grupo;
+    m.hidden = !(f === "todos" || g === f || g === "ambas");
+  });
+}));
+
 /* ---------- Player dos álbuns ---------- */
 const player = $("#player");
 const albuns = [...document.querySelectorAll(".album[data-video]")];
@@ -69,6 +106,7 @@ const mostrarAlbum = (n) => {
   $("#player-ano").textContent = a.querySelector(".album__year").textContent;
   $("#player-faixas").textContent = a.querySelector("em").textContent;
   $("#player-yt").href = a.href;
+  definirEra(a.dataset.era);
   $("#player-video").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0${lista}" title="${a.querySelector("strong").textContent} no YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 };
 const fecharPlayer = () => { $("#player-video").innerHTML = ""; if (player.open) player.close(); };
@@ -168,7 +206,7 @@ desenharPergunta();
 
 /* ---------- Atalhos do teclado e botão de topo ---------- */
 const ajuda = $("#atalhos");
-const secoes = ["historia", "discografia", "marcos", "chester", "curiosidades", "quiz", "hoje"];
+const secoes = ["historia", "discografia", "banda", "marcos", "chester", "curiosidades", "quiz", "hoje"];
 $("#abrir-atalhos").addEventListener("click", () => ajuda.showModal());
 $("#atalhos-fechar").addEventListener("click", () => ajuda.close());
 ajuda.addEventListener("click", (e) => { if (e.target === ajuda) ajuda.close(); });
@@ -181,7 +219,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (ajuda.open) return;
-  if (e.key >= "1" && e.key <= "7") document.getElementById(secoes[Number(e.key) - 1]).scrollIntoView({ behavior: reduzMovimento ? "auto" : "smooth" });
+  if (e.key >= "1" && e.key <= "8") document.getElementById(secoes[Number(e.key) - 1]).scrollIntoView({ behavior: reduzMovimento ? "auto" : "smooth" });
   else if (e.key.toLowerCase() === "t") window.scrollTo({ top: 0, behavior: reduzMovimento ? "auto" : "smooth" });
   else if (e.key === "?") ajuda.showModal();
   else if (e.key === "ArrowLeft" && isVisible($(".quote"))) { mostrarLetra(letra - 1); autoLetra(); }

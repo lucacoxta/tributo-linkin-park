@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="CSS/styles.css?v=11">
+  <link rel="stylesheet" href="CSS/styles.css?v=12">
+  <script>try { var era = localStorage.getItem("era"); if (era) document.documentElement.dataset.era = era; } catch (e) {}</script>
 </head>
 <body>
 
@@ -31,6 +32,7 @@
     <nav id="menu" class="nav__menu">
       <a href="#historia">História</a>
       <a href="#discografia">Discografia</a>
+      <a href="#banda">Banda</a>
       <a href="#marcos">Marcos</a>
       <a href="#chester">Chester</a>
       <a href="#curiosidades">Curiosidades</a>
@@ -93,16 +95,27 @@
         <header class="head reveal">
           <p class="eyebrow">02 · Discografia</p>
           <h2>Álbuns de estúdio</h2>
-          <p>Clique em um álbum para ouvir aqui mesmo, sem sair do site.</p>
+          <p>Clique em um álbum para ouvir aqui mesmo, sem sair do site. O site também muda para as cores do álbum.</p>
         </header>
+        <div class="eras reveal" role="group" aria-label="Cores do site">
+          <span class="eras__label">Cores do site</span>
+          <button type="button" class="era" data-era="" style="--c:#e2231a" aria-pressed="true">Original</button>
+          <button type="button" class="era" data-era="ht" style="--c:#d8c39a" aria-pressed="false">Hybrid Theory</button>
+          <button type="button" class="era" data-era="met" style="--c:#ff8c1a" aria-pressed="false">Meteora</button>
+          <button type="button" class="era" data-era="mtm" style="--c:#f2f2f2" aria-pressed="false">Minutes to Midnight</button>
+          <button type="button" class="era" data-era="ats" style="--c:#4cb2ff" aria-pressed="false">A Thousand Suns</button>
+          <button type="button" class="era" data-era="lt" style="--c:#3fd0c2" aria-pressed="false">Living Things</button>
+          <button type="button" class="era" data-era="thp" style="--c:#e9b824" aria-pressed="false">The Hunting Party</button>
+          <button type="button" class="era" data-era="oml" style="--c:#c3a6ff" aria-pressed="false">One More Light</button>
+        </div>
         <div class="albums">
-          <a class="album reveal" data-video="84J_XmGkX48" data-list="PLE6dlt5SQB8r5oagkd_cwA6FlhGLGlxef" href="https://www.youtube.com/watch?v=84J_XmGkX48&list=PLE6dlt5SQB8r5oagkd_cwA6FlhGLGlxef" target="_blank" rel="noopener"><span class="album__year">2000</span><strong>Hybrid Theory</strong><em>Papercut · In the End · Crawling</em></a>
-          <a class="album reveal" data-video="0RDXd0_KT60" href="https://www.youtube.com/watch?v=0RDXd0_KT60" target="_blank" rel="noopener"><span class="album__year">2003</span><strong>Meteora</strong><em>Numb · Faint · Somewhere I Belong</em></a>
-          <a class="album reveal" data-video="BstHvsCGmiA" data-list="PLEouLkiLHdSAbuF7GixalaDJgn2uMQ5by" href="https://www.youtube.com/watch?v=BstHvsCGmiA&list=PLEouLkiLHdSAbuF7GixalaDJgn2uMQ5by&index=2" target="_blank" rel="noopener"><span class="album__year">2007</span><strong>Minutes to Midnight</strong><em>What I've Done · Bleed It Out</em></a>
-          <a class="album reveal" data-video="M4KSZQYmuMQ" data-list="PLlqZM4covn1EBdzdKnChfMmaaRFiAqt3O" href="https://www.youtube.com/watch?v=M4KSZQYmuMQ&list=PLlqZM4covn1EBdzdKnChfMmaaRFiAqt3O" target="_blank" rel="noopener"><span class="album__year">2010</span><strong>A Thousand Suns</strong><em>The Catalyst · Waiting for the End</em></a>
-          <a class="album reveal" data-video="co4YpHTqmfQ" data-list="PLlqZM4covn1G-EaFxFnLte9AK3l5Uv-FS" href="https://www.youtube.com/watch?v=co4YpHTqmfQ&list=PLlqZM4covn1G-EaFxFnLte9AK3l5Uv-FS" target="_blank" rel="noopener"><span class="album__year">2012</span><strong>Living Things</strong><em>Burn It Down · Castle of Glass</em></a>
-          <a class="album reveal" data-video="ZPlUjhroNd4" data-list="PLlqZM4covn1FS2H7Aj1fpfj9TYQbEGq1h" href="https://www.youtube.com/watch?v=ZPlUjhroNd4&list=PLlqZM4covn1FS2H7Aj1fpfj9TYQbEGq1h" target="_blank" rel="noopener"><span class="album__year">2014</span><strong>The Hunting Party</strong><em>Guilty All the Same · Final Masquerade</em></a>
-          <a class="album reveal" data-video="FY9v147BZuE" data-list="PLlqZM4covn1H69IAGko-oNj0lubezFQms" href="https://www.youtube.com/watch?v=FY9v147BZuE&list=PLlqZM4covn1H69IAGko-oNj0lubezFQms" target="_blank" rel="noopener"><span class="album__year">2017</span><strong>One More Light</strong><em>Heavy · Talking to Myself</em></a>
+          <a class="album reveal" data-era="ht" style="--c:#d8c39a" data-video="84J_XmGkX48" data-list="PLE6dlt5SQB8r5oagkd_cwA6FlhGLGlxef" href="https://www.youtube.com/watch?v=84J_XmGkX48&list=PLE6dlt5SQB8r5oagkd_cwA6FlhGLGlxef" target="_blank" rel="noopener"><span class="album__year">2000</span><strong>Hybrid Theory</strong><em>Papercut · In the End · Crawling</em></a>
+          <a class="album reveal" data-era="met" style="--c:#ff8c1a" data-video="0RDXd0_KT60" href="https://www.youtube.com/watch?v=0RDXd0_KT60" target="_blank" rel="noopener"><span class="album__year">2003</span><strong>Meteora</strong><em>Numb · Faint · Somewhere I Belong</em></a>
+          <a class="album reveal" data-era="mtm" style="--c:#f2f2f2" data-video="BstHvsCGmiA" data-list="PLEouLkiLHdSAbuF7GixalaDJgn2uMQ5by" href="https://www.youtube.com/watch?v=BstHvsCGmiA&list=PLEouLkiLHdSAbuF7GixalaDJgn2uMQ5by&index=2" target="_blank" rel="noopener"><span class="album__year">2007</span><strong>Minutes to Midnight</strong><em>What I've Done · Bleed It Out</em></a>
+          <a class="album reveal" data-era="ats" style="--c:#4cb2ff" data-video="M4KSZQYmuMQ" data-list="PLlqZM4covn1EBdzdKnChfMmaaRFiAqt3O" href="https://www.youtube.com/watch?v=M4KSZQYmuMQ&list=PLlqZM4covn1EBdzdKnChfMmaaRFiAqt3O" target="_blank" rel="noopener"><span class="album__year">2010</span><strong>A Thousand Suns</strong><em>The Catalyst · Waiting for the End</em></a>
+          <a class="album reveal" data-era="lt" style="--c:#3fd0c2" data-video="co4YpHTqmfQ" data-list="PLlqZM4covn1G-EaFxFnLte9AK3l5Uv-FS" href="https://www.youtube.com/watch?v=co4YpHTqmfQ&list=PLlqZM4covn1G-EaFxFnLte9AK3l5Uv-FS" target="_blank" rel="noopener"><span class="album__year">2012</span><strong>Living Things</strong><em>Burn It Down · Castle of Glass</em></a>
+          <a class="album reveal" data-era="thp" style="--c:#e9b824" data-video="ZPlUjhroNd4" data-list="PLlqZM4covn1FS2H7Aj1fpfj9TYQbEGq1h" href="https://www.youtube.com/watch?v=ZPlUjhroNd4&list=PLlqZM4covn1FS2H7Aj1fpfj9TYQbEGq1h" target="_blank" rel="noopener"><span class="album__year">2014</span><strong>The Hunting Party</strong><em>Guilty All the Same · Final Masquerade</em></a>
+          <a class="album reveal" data-era="oml" style="--c:#c3a6ff" data-video="FY9v147BZuE" data-list="PLlqZM4covn1H69IAGko-oNj0lubezFQms" href="https://www.youtube.com/watch?v=FY9v147BZuE&list=PLlqZM4covn1H69IAGko-oNj0lubezFQms" target="_blank" rel="noopener"><span class="album__year">2017</span><strong>One More Light</strong><em>Heavy · Talking to Myself</em></a>
           <a class="album reveal" href="https://www.youtube.com/results?search_query=linkin+park+from+zero" target="_blank" rel="noopener"><span class="album__year">2024</span><strong>From Zero</strong><em>The Emptiness Machine · Heavy Is the Crown</em></a>
         </div>
         <p class="note reveal">Também lançaram os álbuns de remix <b>Reanimation</b> (2002) e <b>Recharged</b> (2013), e o EP <b>Collision Course</b> (2004), com Jay-Z.</p>
@@ -138,11 +151,157 @@
       </div>
     </section>
 
+    <!-- A BANDA -->
+    <section class="section" id="banda">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="eyebrow">03 · A banda</p>
+          <h2>Quem faz o Linkin Park</h2>
+          <p>Da formação clássica à nova fase de 2024. Passe o mouse ou toque em um card para conhecer cada integrante.</p>
+        </header>
+        <div class="band-filter reveal" role="group" aria-label="Filtrar integrantes">
+          <button type="button" class="chip" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-filtro="classica" aria-pressed="false">Formação clássica</button>
+          <button type="button" class="chip" data-filtro="nova" aria-pressed="false">Formação atual</button>
+        </div>
+        <ul class="members">
+          <li class="member reveal" data-grupo="classica">
+            <button type="button" class="member__inner" aria-pressed="false">
+              <span class="member__front">
+                <span class="member__tag">Formação clássica</span>
+                <span class="member__ini" aria-hidden="true">CB</span>
+                <strong class="member__name">Chester Bennington</strong>
+                <span class="member__role">Vocal</span>
+                <span class="member__per">1999 – 2017 · em memória</span>
+              </span>
+              <span class="member__back">
+                <strong class="member__name">Chester Bennington</strong>
+                <span class="member__txt">A voz dos gritos e das melodias mais marcantes da banda. Entrou em 1999 depois de gravar a voz por cima de uma demo do grupo e mostrar o resultado poucos dias depois.</span>
+                <span class="member__hint" aria-hidden="true">↺ toque para voltar</span>
+              </span>
+            </button>
+          </li>
+          <li class="member reveal" data-grupo="ambas">
+            <button type="button" class="member__inner" aria-pressed="false">
+              <span class="member__front">
+                <span class="member__tag">Clássica e atual</span>
+                <span class="member__ini" aria-hidden="true">MS</span>
+                <strong class="member__name">Mike Shinoda</strong>
+                <span class="member__role">Vocal, rap, guitarra e teclado</span>
+                <span class="member__per">1996 – hoje</span>
+              </span>
+              <span class="member__back">
+                <strong class="member__name">Mike Shinoda</strong>
+                <span class="member__txt">Cofundador e produtor dos álbuns. Estudou ilustração e participou da arte de vários discos. Também criou o projeto paralelo Fort Minor.</span>
+                <span class="member__hint" aria-hidden="true">↺ toque para voltar</span>
+              </span>
+            </button>
+          </li>
+          <li class="member reveal" data-grupo="ambas">
+            <button type="button" class="member__inner" aria-pressed="false">
+              <span class="member__front">
+                <span class="member__tag">Clássica e atual</span>
+                <span class="member__ini" aria-hidden="true">BD</span>
+                <strong class="member__name">Brad Delson</strong>
+                <span class="member__role">Guitarra</span>
+                <span class="member__per">1996 – hoje</span>
+              </span>
+              <span class="member__back">
+                <strong class="member__name">Brad Delson</strong>
+                <span class="member__txt">Cofundador e amigo de escola do Mike. Ficou famoso por tocar com fones de ouvido enormes no palco. Desde 2024 segue na banda, mas fora das turnês.</span>
+                <span class="member__hint" aria-hidden="true">↺ toque para voltar</span>
+              </span>
+            </button>
+          </li>
+          <li class="member reveal" data-grupo="ambas">
+            <button type="button" class="member__inner" aria-pressed="false">
+              <span class="member__front">
+                <span class="member__tag">Clássica e atual</span>
+                <span class="member__ini" aria-hidden="true">DF</span>
+                <strong class="member__name">Dave “Phoenix” Farrell</strong>
+                <span class="member__role">Baixo</span>
+                <span class="member__per">1996 – hoje</span>
+              </span>
+              <span class="member__back">
+                <strong class="member__name">Dave “Phoenix” Farrell</strong>
+                <span class="member__txt">Fez parte do Xero, saiu por um tempo para tocar com outra banda e voltou em 2000. Por isso quase não aparece nas gravações do Hybrid Theory.</span>
+                <span class="member__hint" aria-hidden="true">↺ toque para voltar</span>
+              </span>
+            </button>
+          </li>
+          <li class="member reveal" data-grupo="ambas">
+            <button type="button" class="member__inner" aria-pressed="false">
+              <span class="member__front">
+                <span class="member__tag">Clássica e atual</span>
+                <span class="member__ini" aria-hidden="true">JH</span>
+                <strong class="member__name">Joe Hahn</strong>
+                <span class="member__role">DJ, samples e efeitos</span>
+                <span class="member__per">1996 – hoje</span>
+              </span>
+              <span class="member__back">
+                <strong class="member__name">Joe Hahn</strong>
+                <span class="member__txt">É dele o lado eletrônico da banda: scratches, samples e texturas. Também dirigiu vários clipes do Linkin Park.</span>
+                <span class="member__hint" aria-hidden="true">↺ toque para voltar</span>
+              </span>
+            </button>
+          </li>
+          <li class="member reveal" data-grupo="classica">
+            <button type="button" class="member__inner" aria-pressed="false">
+              <span class="member__front">
+                <span class="member__tag">Formação clássica</span>
+                <span class="member__ini" aria-hidden="true">RB</span>
+                <strong class="member__name">Rob Bourdon</strong>
+                <span class="member__role">Bateria</span>
+                <span class="member__per">1996 – 2017</span>
+              </span>
+              <span class="member__back">
+                <strong class="member__name">Rob Bourdon</strong>
+                <span class="member__txt">Começou a tocar bateria depois de assistir a um show do Aerosmith. Não faz parte da nova fase da banda, iniciada em 2024.</span>
+                <span class="member__hint" aria-hidden="true">↺ toque para voltar</span>
+              </span>
+            </button>
+          </li>
+          <li class="member reveal" data-grupo="nova">
+            <button type="button" class="member__inner" aria-pressed="false">
+              <span class="member__front">
+                <span class="member__tag">Nova fase</span>
+                <span class="member__ini" aria-hidden="true">EA</span>
+                <strong class="member__name">Emily Armstrong</strong>
+                <span class="member__role">Vocal</span>
+                <span class="member__per">2024 – hoje</span>
+              </span>
+              <span class="member__back">
+                <strong class="member__name">Emily Armstrong</strong>
+                <span class="member__txt">Assumiu os vocais na volta da banda, com o álbum From Zero. Antes, era vocalista da banda de rock Dead Sara.</span>
+                <span class="member__hint" aria-hidden="true">↺ toque para voltar</span>
+              </span>
+            </button>
+          </li>
+          <li class="member reveal" data-grupo="nova">
+            <button type="button" class="member__inner" aria-pressed="false">
+              <span class="member__front">
+                <span class="member__tag">Nova fase</span>
+                <span class="member__ini" aria-hidden="true">CB</span>
+                <strong class="member__name">Colin Brittain</strong>
+                <span class="member__role">Bateria</span>
+                <span class="member__per">2024 – hoje</span>
+              </span>
+              <span class="member__back">
+                <strong class="member__name">Colin Brittain</strong>
+                <span class="member__txt">Baterista e produtor, entrou na banda junto com a Emily em 2024 e tocou em todo o From Zero.</span>
+                <span class="member__hint" aria-hidden="true">↺ toque para voltar</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- MARCOS E IMPACTO -->
     <section class="section" id="marcos">
       <div class="wrap">
         <header class="head reveal">
-          <p class="eyebrow">03 · Marcos e impacto</p>
+          <p class="eyebrow">04 · Marcos e impacto</p>
           <h2>Por que o Linkin Park importa</h2>
         </header>
         <div class="cards">
@@ -187,7 +346,7 @@
           <span class="clip__cta">Ver vídeo completo ↗</span>
         </a>
         <div class="chester__text">
-        <p class="eyebrow">04 · Em memória</p>
+        <p class="eyebrow">05 · Em memória</p>
         <h2>Chester Bennington<br><small>1976 – 2017</small></h2>
         <p>A morte de Chester, em julho de 2017, chocou fãs e amigos no mundo inteiro. Ele falava abertamente sobre depressão e dependência química, e muitas das letras que cantava vinham dessa luta. Por isso tanta gente se reconhecia nelas.</p>
         <p>Em outubro daquele ano, a banda fez um show em homenagem a ele em Los Angeles, com amigos e convidados. Desde então, a história de Chester virou também um lembrete de que saúde mental importa.</p>
@@ -207,7 +366,7 @@
     <section class="section" id="curiosidades">
       <div class="wrap">
         <header class="head reveal">
-          <p class="eyebrow">05 · Curiosidades</p>
+          <p class="eyebrow">06 · Curiosidades</p>
           <h2>O que pouca gente sabe</h2>
         </header>
         <ol class="facts">
@@ -224,7 +383,7 @@
     <section class="section" id="quiz">
       <div class="wrap narrow">
         <header class="head reveal">
-          <p class="eyebrow">06 · Quiz</p>
+          <p class="eyebrow">07 · Quiz</p>
           <h2>Quanto você sabe sobre o Linkin Park?</h2>
           <p>Cinco perguntas sobre tudo o que está nesta página.</p>
         </header>
@@ -236,7 +395,7 @@
     <section class="section section--alt" id="hoje">
       <div class="wrap split">
         <div class="split__text reveal">
-          <p class="eyebrow">07 · Hoje</p>
+          <p class="eyebrow">08 · Hoje</p>
           <h2>From Zero: um novo começo</h2>
           <p>Em setembro de 2024, depois de sete anos, o Linkin Park voltou com <b>Emily Armstrong</b> nos vocais e <b>Colin Brittain</b> na bateria, ao lado de Mike Shinoda, Dave Farrell e Joe Hahn.</p>
           <p>A volta veio com o single “The Emptiness Machine”, o álbum <b>From Zero</b> e uma turnê mundial que passou pelo Brasil. Nada disso substitui Chester, e a banda deixa isso claro. É um capítulo novo da mesma história.</p>
@@ -291,7 +450,7 @@
   <dialog class="keys" id="atalhos" aria-labelledby="atalhos-titulo">
     <h2 id="atalhos-titulo">Atalhos do teclado</h2>
     <ul>
-      <li><kbd>1</kbd> a <kbd>7</kbd><span>pular para cada seção</span></li>
+      <li><kbd>1</kbd> a <kbd>8</kbd><span>pular para cada seção</span></li>
       <li><kbd>T</kbd><span>voltar ao topo</span></li>
       <li><kbd>←</kbd> <kbd>→</kbd><span>trocar trecho de música ou álbum no player</span></li>
       <li><kbd>Esc</kbd><span>fechar janelas e o menu</span></li>
@@ -305,6 +464,6 @@
     <a href="#topo" class="fab fab--top" id="topo-btn" aria-label="Voltar ao topo">↑</a>
   </div>
 
-  <script src="JS/script.js?v=11"></script>
+  <script src="JS/script.js?v=12"></script>
 </body>
 </html>
