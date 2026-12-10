@@ -192,6 +192,8 @@ function isVisible(el) { const r = el.getBoundingClientRect(); return r.top < in
 document.querySelectorAll('a[href="#topo"]').forEach((a) => a.addEventListener("click", (e) => {
   e.preventDefault();
   window.scrollTo({ top: 0, behavior: reduzMovimento ? "auto" : "smooth" });
+  // garantia: se a rolagem suave for interrompida, sobe direto
+  setTimeout(() => { if (scrollY > 0) { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }, 1200);
   history.replaceState(null, "", location.pathname + location.search);
 }));
 const topoBtn = $("#topo-btn");
