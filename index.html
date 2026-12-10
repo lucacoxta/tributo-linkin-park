@@ -14,7 +14,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="CSS/styles.css?v=9">
+  <link rel="stylesheet" href="CSS/styles.css?v=10">
+  <!-- Começa a carregar o YouTube logo no início, para o clipe do fundo aparecer mais rápido -->
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://www.google.com">
+  <script>
+    window.apiYT = new Promise(function (ok) { window.onYouTubeIframeAPIReady = ok; });
+    var semVideoCedo = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+    if (!semVideoCedo) {
+      var s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api"; s.async = true;
+      document.head.appendChild(s);
+      window.apiYTPedida = true;
+    }
+  </script>
 </head>
 <body>
 
@@ -304,6 +319,6 @@
     <a href="#topo" class="fab fab--top" id="topo-btn" aria-label="Voltar ao topo">↑</a>
   </div>
 
-  <script src="JS/script.js?v=9"></script>
+  <script src="JS/script.js?v=10"></script>
 </body>
 </html>

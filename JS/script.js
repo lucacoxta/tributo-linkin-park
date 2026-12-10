@@ -203,13 +203,16 @@ addEventListener("scroll", mostrarTopo, { passive: true });
 
 /* ---------- Trechos de vídeo tocando sem som (fundo do topo e Chester) ---------- */
 // Sem som, em loop e sem controles. Para trocar o trecho, mude data-start e data-end (em segundos) no HTML.
-let apiYT;
-const carregarApiYT = () => apiYT || (apiYT = new Promise((ok) => {
-  window.onYouTubeIframeAPIReady = ok;
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(s);
-}));
+// A API do YouTube já começa a carregar no <head> (index.html)
+const carregarApiYT = () => {
+  if (!window.apiYTPedida) {
+    window.apiYTPedida = true;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  }
+  return window.apiYT;
+};
 
 // O vídeo só aparece enquanto está tocando, então o player do YouTube
 // (botão de play, pausa, tela final) nunca fica visível.
@@ -237,7 +240,7 @@ const tocarTrecho = (el) => {
         clearTimeout(mostrar); clearTimeout(esconder);
         if (st === S.PLAYING) {
           // espera o ícone de play do YouTube sumir antes de mostrar o vídeo
-          mostrar = setTimeout(() => el.classList.add("is-on"), 900);
+          mostrar = setTimeout(() => el.classList.add("is-on"), 350);
         } else if (st === S.BUFFERING) {
           // carregando: some se demorar, para o ícone de carregamento não aparecer
           esconder = setTimeout(() => el.classList.remove("is-on"), 250);
