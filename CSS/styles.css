@@ -510,7 +510,9 @@ kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; 
 .member__front::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, var(--red-soft), transparent 70%); }
 .member__back { transform: rotateY(180deg); background: color-mix(in srgb, var(--red) 10%, var(--bg-2)); border-color: color-mix(in srgb, var(--red) 45%, var(--line)); }
 .member__tag { align-self: flex-start; font: 600 .66rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; }
-.member__ini { font: 700 4.2rem/1 var(--display); color: var(--red); margin: auto 0 14px; letter-spacing: -.01em; }
+.member__foto { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin: auto 0 16px; border: 2px solid var(--red); box-shadow: 0 0 0 5px var(--red-soft); filter: grayscale(.25) contrast(1.05); background: var(--bg); }
+.member[data-grupo] .member__foto[src*="chester"] { filter: grayscale(1) contrast(1.1); }
+.member__foto--ini { display: grid; place-items: center; font: 700 1.9rem/1 var(--display); color: var(--red); }
 .member__name { display: block; font: 700 1.25rem/1.15 var(--display); text-transform: uppercase; color: #fff; }
 .member__role { font-size: .88rem; color: var(--text); margin-top: 6px; }
 .member__per { font-size: .78rem; color: var(--muted); margin-top: 4px; letter-spacing: .04em; }
@@ -519,7 +521,7 @@ kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; 
 .member__inner.is-flipped, .member__inner:focus-visible { transform: rotateY(180deg); }
 @media (hover: hover) { .member__inner:hover { transform: rotateY(180deg); } .member__hint { display: none; } }
 @media (max-width: 1000px) { .members { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .members { grid-template-columns: 1fr; } .member__inner { min-height: 230px; } .member__ini { font-size: 3.4rem; } }
+@media (max-width: 520px) { .members { grid-template-columns: 1fr; } .member__inner { min-height: 230px; } }
 @media (prefers-reduced-motion: reduce) {
   .member__inner { transition: none; }
 }
